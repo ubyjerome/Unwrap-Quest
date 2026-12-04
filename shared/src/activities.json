@@ -1,0 +1,152 @@
+[
+  {
+    "day": 1,
+    "title": "Warm hello",
+    "description": "Call someone and give them a sincere compliment today.",
+    "icon": "gift"
+  },
+  {
+    "day": 2,
+    "title": "Neighbor note",
+    "description": "Leave a thank-you note for a neighbor.",
+    "icon": "ornament"
+  },
+  {
+    "day": 3,
+    "title": "Memory lane",
+    "description": "Share a favorite Christmas memory with someone.",
+    "icon": "star"
+  },
+  {
+    "day": 4,
+    "title": "Teacher thanks",
+    "description": "Write a card for a teacher who made a difference.",
+    "icon": "candy"
+  },
+  {
+    "day": 5,
+    "title": "Cocoa cheer",
+    "description": "Make a cup of hot chocolate for someone at home.",
+    "icon": "gift"
+  },
+  {
+    "day": 6,
+    "title": "Faraway friend",
+    "description": "Send a festive message to a friend you miss.",
+    "icon": "ornament"
+  },
+  {
+    "day": 7,
+    "title": "Kind stranger",
+    "description": "Notice a stranger doing good and tell them you appreciate it.",
+    "icon": "star"
+  },
+  {
+    "day": 8,
+    "title": "Give a little",
+    "description": "Donate a few items you no longer need.",
+    "icon": "candy"
+  },
+  {
+    "day": 9,
+    "title": "Helping hands",
+    "description": "Offer to help someone carry something heavy.",
+    "icon": "gift"
+  },
+  {
+    "day": 10,
+    "title": "Sweet share",
+    "description": "Bake or share a small treat with someone.",
+    "icon": "ornament"
+  },
+  {
+    "day": 11,
+    "title": "Community thanks",
+    "description": "Thank someone who helps your community.",
+    "icon": "star"
+  },
+  {
+    "day": 12,
+    "title": "Just because",
+    "description": "Call a family member just to say hello.",
+    "icon": "candy"
+  },
+  {
+    "day": 13,
+    "title": "Hidden note",
+    "description": "Leave a kind note inside a library book.",
+    "icon": "gift"
+  },
+  {
+    "day": 14,
+    "title": "Laugh break",
+    "description": "Make someone laugh with a silly Christmas joke.",
+    "icon": "ornament"
+  },
+  {
+    "day": 15,
+    "title": "Give your place",
+    "description": "Give up your seat or your spot in line for someone.",
+    "icon": "star"
+  },
+  {
+    "day": 16,
+    "title": "Three thanks",
+    "description": "Write down three things you are grateful for.",
+    "icon": "candy"
+  },
+  {
+    "day": 17,
+    "title": "Doorbell check",
+    "description": "Check in on a neighbor who lives alone.",
+    "icon": "gift"
+  },
+  {
+    "day": 18,
+    "title": "Workplace light",
+    "description": "Give a sincere compliment to a coworker or classmate.",
+    "icon": "ornament"
+  },
+  {
+    "day": 19,
+    "title": "Quiet help",
+    "description": "Do a small chore for someone without being asked.",
+    "icon": "star"
+  },
+  {
+    "day": 20,
+    "title": "Festive soundtrack",
+    "description": "Share a song that makes you feel festive.",
+    "icon": "candy"
+  },
+  {
+    "day": 21,
+    "title": "Delivery thanks",
+    "description": "Send a thank-you message to a delivery worker.",
+    "icon": "gift"
+  },
+  {
+    "day": 22,
+    "title": "Surprise kindness",
+    "description": "Surprise someone with a random act of kindness.",
+    "icon": "ornament"
+  },
+  {
+    "day": 23,
+    "title": "Story time",
+    "description": "Read a holiday story to someone.",
+    "icon": "star"
+  },
+  {
+    "day": 24,
+    "title": "Make peace",
+    "description": "Forgive someone and let them know.",
+    "icon": "candy"
+  },
+  {
+    "day": 25,
+    "title": "Christmas meaning",
+    "description": "Tell your group what Christmas means to you.",
+    "icon": "gift"
+  }
+]

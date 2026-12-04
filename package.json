@@ -1,0 +1,25 @@
+{
+  "name": "christmas-countdown-challenge",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A festive daily kindness challenge with a shared group leaderboard.",
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "postinstall": "npm run build -w @xmas/shared",
+    "dev": "npm run build -w @xmas/shared && concurrently -n api,web -c green,yellow \"npm run dev -w @xmas/server\" \"npm run dev -w @xmas/client\"",
+    "build": "npm run build -w @xmas/shared && npm run build -w @xmas/server && npm run build -w @xmas/client",
+    "start": "npm run start -w @xmas/server",
+    "test": "npm run build -w @xmas/shared && npm run test -w @xmas/server",
+    "typecheck": "npm run typecheck -w @xmas/shared && npm run typecheck -w @xmas/server && npm run typecheck -w @xmas/client"
+  },
+  "devDependencies": {
+    "concurrently": "9.1.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
