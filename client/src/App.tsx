@@ -1,4 +1,4 @@
-import { Gift } from "lucide-react";
+import { Gift } from "./components/icons";
 import { useEffect, type ReactNode } from "react";
 import {
   BrowserRouter,

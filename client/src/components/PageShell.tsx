@@ -11,11 +11,11 @@ export function PageShell({ children, className = "", snow = true }: PageShellPr
   return (
     <div className="festive-bg relative min-h-dvh overflow-x-hidden">
       {snow ? <Snow /> : null}
-      <div
-        className={`relative z-10 mx-auto flex min-h-dvh w-full max-w-md flex-col px-5 pb-safe pt-[max(1.25rem,env(safe-area-inset-top))] ${className}`}
+      <main
+        className={`relative z-10 mx-auto flex min-h-dvh w-full max-w-md flex-col pb-safe pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] pt-[max(1.25rem,env(safe-area-inset-top))] sm:max-w-lg lg:max-w-2xl ${className}`}
       >
         {children}
-      </div>
+      </main>
     </div>
   );
 }

@@ -10,8 +10,8 @@ import {
   Star,
   Trophy,
   Users,
-} from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+} from "../components/icons";
+import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import {
   activities,
@@ -27,6 +27,7 @@ import { Button, ButtonLink, IconButton } from "../components/Button";
 import { Confetti } from "../components/Confetti";
 import { DayDetailSheet } from "../components/DayDetailSheet";
 import { DayMap } from "../components/DayMap";
+import { LoadingStatus } from "../components/LoadingStatus";
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
 import { api, ApiRequestError } from "../lib/api";
@@ -311,7 +312,7 @@ export function GroupPage() {
 
     const url = `${window.location.origin}/groups/join?code=${details.group.joinCode}`;
     const shared = await shareText(
-      "Join my Christmas Countdown group",
+      "Join my Unwrap Quest group",
       `Join "${details.group.name}" with code ${details.group.joinCode}.`,
       url,
     );
@@ -330,11 +331,33 @@ export function GroupPage() {
     }
   }
 
+  function handleTabKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
+    let next: Tab | null = null;
+
+    if (event.key === "ArrowLeft" || event.key === "Home") {
+      next = "map";
+    } else if (event.key === "ArrowRight" || event.key === "End") {
+      next = "board";
+    }
+
+    if (!next) {
+      return;
+    }
+
+    event.preventDefault();
+    if (next !== tab) {
+      setTab(next);
+      fire("light");
+    }
+    document.getElementById(`group-tab-${next}`)?.focus();
+  }
+
   if (loading && !details) {
     return (
       <PageShell>
         <TopBar showBack title="Loading group" />
-        <div className="space-y-3">
+        <LoadingStatus message="Loading your group." />
+        <div className="space-y-3" aria-busy="true">
           <div className="skeleton h-40 rounded-4xl" />
           <div className="skeleton h-44 rounded-4xl" />
           <div className="skeleton h-14 rounded-full" />
@@ -349,7 +372,7 @@ export function GroupPage() {
       <PageShell>
         <TopBar showBack title="Group" />
         <div className="card-surface rounded-4xl p-6 text-center">
-          <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-3xl bg-candy/15 text-candy-400">
+          <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-3xl bg-candy/15 text-candy-200">
             <AlertCircle className="h-7 w-7" aria-hidden="true" />
           </span>
           <h2 className="mt-4 text-xl font-black text-cream">Something went wrong</h2>
@@ -415,7 +438,7 @@ export function GroupPage() {
 
         <div className="mt-4 flex items-center justify-between gap-3 rounded-3xl border border-white/10 bg-forest-950/40 px-3 py-2">
           <div>
-            <p className="text-[10px] font-black text-cream-400">JOIN CODE</p>
+            <p className="text-xs font-bold text-cream-400">JOIN CODE</p>
             <p className="font-mono text-lg font-black text-cream">{details.group.joinCode}</p>
           </div>
           <div className="flex gap-2">
@@ -433,10 +456,10 @@ export function GroupPage() {
         </div>
       </section>
 
-      <section className="mt-4 overflow-hidden rounded-4xl bg-gradient-to-br from-candy to-candy-600 p-5 shadow-candy">
+      <section className="mt-4 overflow-hidden rounded-4xl bg-gradient-to-br from-candy-600 to-candy-700 p-5 shadow-candy">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <p className="text-xs font-bold text-cream/80">{countdownLabel}</p>
+            <p className="text-xs font-bold text-cream">{countdownLabel}</p>
             <p className="mt-1 text-3xl font-black text-cream tabular-nums">{countdown}</p>
           </div>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-forest-950/25 px-3 py-1.5 text-xs font-bold text-cream">
@@ -477,12 +500,12 @@ export function GroupPage() {
               />
             ))}
             {extraMembers > 0 ? (
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-candy-600 text-[10px] font-black text-cream ring-2 ring-candy-600">
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-candy-600 text-xs font-bold text-cream ring-2 ring-candy-600">
                 +{extraMembers}
               </span>
             ) : null}
           </div>
-          <span className="inline-flex items-center gap-1 text-xs font-bold text-cream/85">
+          <span className="inline-flex items-center gap-1 text-xs font-bold text-cream">
             <Star className="h-3.5 w-3.5" aria-hidden="true" />
             {details.completions.length} of your days complete
           </span>
@@ -495,28 +518,36 @@ export function GroupPage() {
         aria-label="Group views"
       >
         <button
+          id="group-tab-map"
           type="button"
           role="tab"
           aria-selected={tab === "map"}
+          aria-controls="group-panel-map"
+          tabIndex={tab === "map" ? 0 : -1}
+          onKeyDown={handleTabKeyDown}
           onClick={() => {
             fire("light");
             setTab("map");
           }}
-          className={`press min-h-12 rounded-full px-3 text-sm font-extrabold ${
+          className={`press min-h-12 rounded-full px-3 text-sm font-bold ${
             tab === "map" ? "bg-gold text-forest-950" : "text-cream-300"
           }`}
         >
           Day map
         </button>
         <button
+          id="group-tab-board"
           type="button"
           role="tab"
           aria-selected={tab === "board"}
+          aria-controls="group-panel-board"
+          tabIndex={tab === "board" ? 0 : -1}
+          onKeyDown={handleTabKeyDown}
           onClick={() => {
             fire("light");
             setTab("board");
           }}
-          className={`press min-h-12 rounded-full px-3 text-sm font-extrabold ${
+          className={`press min-h-12 rounded-full px-3 text-sm font-bold ${
             tab === "board" ? "bg-gold text-forest-950" : "text-cream-300"
           }`}
         >
@@ -525,7 +556,13 @@ export function GroupPage() {
       </div>
 
       {tab === "map" ? (
-        <section className="mt-4 pb-4" role="tabpanel" aria-label="Day map">
+        <section
+          id="group-panel-map"
+          className="mt-4 pb-4"
+          role="tabpanel"
+          aria-labelledby="group-tab-map"
+          tabIndex={0}
+        >
           <div className="mb-3 flex items-center justify-between">
             <div>
               <h2 className="text-lg font-extrabold text-cream">Your 25 day trail</h2>
@@ -547,7 +584,13 @@ export function GroupPage() {
           />
         </section>
       ) : (
-        <section className="mt-4 pb-4" role="tabpanel" aria-label="Leaderboard">
+        <section
+          id="group-panel-board"
+          className="mt-4 pb-4"
+          role="tabpanel"
+          aria-labelledby="group-tab-board"
+          tabIndex={0}
+        >
           <div className="mb-3 flex items-center justify-between">
             <div>
               <h2 className="text-lg font-extrabold text-cream">Live standings</h2>
@@ -572,7 +615,7 @@ export function GroupPage() {
             <div className="card-surface rounded-3xl p-4" role="alert">
               <div className="flex items-start gap-2">
                 <AlertCircle
-                  className="mt-0.5 h-5 w-5 shrink-0 text-candy-400"
+                  className="mt-0.5 h-5 w-5 shrink-0 text-candy-200"
                   aria-hidden="true"
                 />
                 <div>
@@ -590,7 +633,8 @@ export function GroupPage() {
           ) : null}
 
           {boardLoading && !leaderboard ? (
-            <div className="space-y-2">
+            <div className="space-y-2" aria-busy="true">
+              <LoadingStatus message="Loading the leaderboard." />
               <div className="skeleton h-20 rounded-3xl" />
               <div className="skeleton h-20 rounded-3xl" />
               <div className="skeleton h-20 rounded-3xl" />
@@ -609,13 +653,13 @@ export function GroupPage() {
                   }`}
                 >
                   <span
-                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-black ${
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-bold ${
                       entry.rank === 1
                         ? "bg-gold text-forest-950"
                         : entry.rank === 2
                           ? "bg-cream-300 text-forest-950"
                           : entry.rank === 3
-                            ? "bg-candy text-cream"
+                            ? "bg-forest-600 text-cream"
                             : "bg-forest-950/70 text-cream-300"
                     }`}
                   >
@@ -632,12 +676,12 @@ export function GroupPage() {
                     <p className="truncate text-sm font-extrabold text-cream">
                       {entry.username}
                       {entry.isCurrentUser ? (
-                        <span className="ml-2 rounded-full bg-gold/20 px-2 py-0.5 text-[10px] font-black text-gold">
+                        <span className="ml-2 rounded-full bg-gold/20 px-2 py-0.5 text-xs font-bold text-gold">
                           You
                         </span>
                       ) : null}
                     </p>
-                    <p className="flex items-center gap-1 text-[11px] font-bold text-cream-400">
+                    <p className="flex items-center gap-1 text-xs font-bold text-cream-400">
                       <Users className="h-3 w-3" aria-hidden="true" />
                       {entry.completedDays} of 25 days
                     </p>
@@ -645,7 +689,7 @@ export function GroupPage() {
 
                   <div className="text-right">
                     <p className="text-lg font-black text-gold">{entry.points}</p>
-                    <p className="text-[10px] font-bold text-cream-400">points</p>
+                    <p className="text-xs font-bold text-cream-400">points</p>
                   </div>
                 </div>
               ))}

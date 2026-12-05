@@ -4,9 +4,8 @@ import {
   Copy,
   Gift,
   Share2,
-  Sparkles,
   Users,
-} from "lucide-react";
+} from "../components/icons";
 import { useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import type { Group } from "@xmas/shared";
@@ -85,7 +84,7 @@ export function CreateGroupPage() {
 
     const url = `${window.location.origin}/groups/join?code=${created.joinCode}`;
     const shared = await shareText(
-      "Join my Christmas Countdown group",
+      "Join my Unwrap Quest group",
       `Join "${created.name}" with code ${created.joinCode}.`,
       url,
     );
@@ -107,7 +106,7 @@ export function CreateGroupPage() {
 
   if (created) {
     return (
-      <PageShell>
+      <PageShell snow={false}>
         <Confetti burst={burst} />
         <TopBar showBack title="Group created" onBack={() => navigate("/")} />
 
@@ -171,21 +170,16 @@ export function CreateGroupPage() {
   }
 
   return (
-    <PageShell>
+    <PageShell snow={false}>
       <TopBar showBack title="Create group" />
 
       <div className="flex flex-1 flex-col justify-center py-4">
         <div className="card-surface animate-fadeUp rounded-4xl p-6">
-          <div className="mb-6 flex items-center gap-3">
-            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gold/15 text-gold">
-              <Sparkles className="h-6 w-6" aria-hidden="true" />
-            </span>
-            <div>
-              <h1 className="text-2xl font-black text-cream">Create group</h1>
-              <p className="text-sm font-semibold text-cream-400">
-                Give your festive crew a name.
-              </p>
-            </div>
+          <div className="mb-6">
+            <h1 className="text-2xl font-black text-cream">Create group</h1>
+            <p className="text-sm font-semibold text-cream-400">
+              Give your festive crew a name.
+            </p>
           </div>
 
           <form onSubmit={handleSubmit} noValidate>
@@ -209,7 +203,7 @@ export function CreateGroupPage() {
               aria-describedby={error ? "group-name-error" : "group-name-help"}
             />
             {error ? (
-              <p id="group-name-error" className="mt-1.5 text-sm font-semibold text-candy-400">
+              <p id="group-name-error" className="mt-1.5 text-sm font-semibold text-candy-200">
                 {error}
               </p>
             ) : (
@@ -231,7 +225,7 @@ export function CreateGroupPage() {
             </div>
 
             <Button type="submit" fullWidth loading={creating} className="mt-6">
-              Create Group
+              Create group
             </Button>
           </form>
         </div>

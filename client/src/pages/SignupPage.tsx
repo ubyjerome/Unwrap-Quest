@@ -1,9 +1,10 @@
-import { AlertCircle, Gift } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { PageShell } from "../components/PageShell";
-import { TopBar } from "../components/TopBar";
+import { AuthCard } from "../components/AuthCard";
+import { AuthField } from "../components/AuthField";
 import { Button } from "../components/Button";
+import { PageShell } from "../components/PageShell";
+import { SignupIllustration } from "../components/illustrations/SignupIllustration";
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
 import { ApiRequestError } from "../lib/api";
@@ -91,141 +92,94 @@ export function SignupPage() {
   }
 
   return (
-    <PageShell>
-      <TopBar showBack title="Sign up" />
-
-      <div className="flex flex-1 flex-col justify-center py-4">
-        <div className="card-surface animate-fadeUp rounded-4xl p-6">
-          <div className="mb-6 flex items-center gap-3">
-            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-candy/15 text-candy-400">
-              <Gift className="h-6 w-6" aria-hidden="true" />
-            </span>
-            <div>
-              <h2 className="text-2xl font-black text-cream">Join the challenge</h2>
-              <p className="text-sm font-semibold text-cream-400">
-                25 days, one shared leaderboard.
-              </p>
-            </div>
-          </div>
-
-          {formError ? (
-            <div
-              className="mb-4 flex items-start gap-2 rounded-2xl border border-candy/40 bg-candy/10 px-3 py-2.5 text-sm font-semibold text-cream"
-              role="alert"
-            >
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-candy-400" aria-hidden="true" />
-              <span>{formError}</span>
-            </div>
-          ) : null}
-
-          <form onSubmit={handleSubmit} noValidate>
-            <label className="mb-1.5 block text-sm font-bold text-cream-300" htmlFor="username">
-              Username
-            </label>
-            <input
-              id="username"
-              name="username"
-              className={`field ${fieldErrors.username ? "field-error" : ""}`}
-              autoComplete="username"
-              autoCapitalize="none"
-              spellCheck={false}
-              value={username}
-              onChange={(event) => {
-                setUsername(event.target.value);
-                if (fieldErrors.username) {
-                  setFieldErrors((current) => ({ ...current, username: undefined }));
-                }
-              }}
-              placeholder="santa_1"
-              aria-invalid={Boolean(fieldErrors.username)}
-              aria-describedby={fieldErrors.username ? "username-error" : "username-help"}
-            />
-            {fieldErrors.username ? (
-              <p id="username-error" className="mt-1.5 text-sm font-semibold text-candy-400">
-                {fieldErrors.username}
-              </p>
-            ) : (
-              <p id="username-help" className="mt-1.5 text-xs font-semibold text-cream-400">
-                3 to 20 letters, numbers, or underscores.
-              </p>
-            )}
-
-            <label
-              className="mb-1.5 mt-4 block text-sm font-bold text-cream-300"
-              htmlFor="password"
-            >
-              Password
-            </label>
-            <input
-              id="password"
-              name="password"
-              type="password"
-              className={`field ${fieldErrors.password ? "field-error" : ""}`}
-              autoComplete="new-password"
-              value={password}
-              onChange={(event) => {
-                setPassword(event.target.value);
-                if (fieldErrors.password) {
-                  setFieldErrors((current) => ({ ...current, password: undefined }));
-                }
-              }}
-              placeholder="At least 8 characters"
-              aria-invalid={Boolean(fieldErrors.password)}
-              aria-describedby={fieldErrors.password ? "password-error" : undefined}
-            />
-            {fieldErrors.password ? (
-              <p id="password-error" className="mt-1.5 text-sm font-semibold text-candy-400">
-                {fieldErrors.password}
-              </p>
-            ) : null}
-
-            <label
-              className="mb-1.5 mt-4 block text-sm font-bold text-cream-300"
-              htmlFor="confirmPassword"
-            >
-              Confirm password
-            </label>
-            <input
-              id="confirmPassword"
-              name="confirmPassword"
-              type="password"
-              className={`field ${fieldErrors.confirmPassword ? "field-error" : ""}`}
-              autoComplete="new-password"
-              value={confirmPassword}
-              onChange={(event) => {
-                setConfirmPassword(event.target.value);
-                if (fieldErrors.confirmPassword) {
-                  setFieldErrors((current) => ({ ...current, confirmPassword: undefined }));
-                }
-              }}
-              placeholder="Type it again"
-              aria-invalid={Boolean(fieldErrors.confirmPassword)}
-              aria-describedby={fieldErrors.confirmPassword ? "confirm-error" : undefined}
-            />
-            {fieldErrors.confirmPassword ? (
-              <p id="confirm-error" className="mt-1.5 text-sm font-semibold text-candy-400">
-                {fieldErrors.confirmPassword}
-              </p>
-            ) : null}
-
-            <Button type="submit" fullWidth loading={submitting} className="mt-6">
-              Create account
-            </Button>
-          </form>
-
-          <div className="mt-5 flex flex-col items-center text-sm font-semibold text-cream-400">
-            <span>Already playing?</span>
+    <PageShell snow={false}>
+      <AuthCard
+        heading="Register"
+        subtitle="Please Register to login"
+        illustration={<SignupIllustration className="h-32 w-auto max-w-full" />}
+        footer={
+          <div>
+            <span>Already have an account?</span>{" "}
             <Link
-              className="press inline-flex min-h-12 items-center rounded-full px-4 font-extrabold text-gold"
+              className="font-extrabold text-gold transition-colors hover:text-candy-200"
               to="/login"
               state={location.state}
               onPointerDown={() => fire("light")}
             >
-              Log in
+              Sign In
             </Link>
           </div>
-        </div>
-      </div>
+        }
+      >
+        <form onSubmit={handleSubmit} noValidate className="space-y-4">
+          <AuthField
+            id="username"
+            name="username"
+            label="Username"
+            icon="user"
+            autoComplete="username"
+            autoCapitalize="none"
+            spellCheck={false}
+            value={username}
+            hint="3 to 20 letters, numbers, or underscores."
+            onChange={(event) => {
+              setUsername(event.target.value);
+              setFormError("");
+              if (fieldErrors.username) {
+                setFieldErrors((current) => ({ ...current, username: undefined }));
+              }
+            }}
+            error={fieldErrors.username}
+          />
+
+          <AuthField
+            id="password"
+            name="password"
+            type="password"
+            label="Password"
+            icon="lock"
+            autoComplete="new-password"
+            value={password}
+            hint="At least 8 characters."
+            onChange={(event) => {
+              setPassword(event.target.value);
+              setFormError("");
+              if (fieldErrors.password) {
+                setFieldErrors((current) => ({ ...current, password: undefined }));
+              }
+            }}
+            error={fieldErrors.password}
+          />
+
+          <AuthField
+            id="confirmPassword"
+            name="confirmPassword"
+            type="password"
+            label="Confirm password"
+            icon="lock"
+            autoComplete="new-password"
+            value={confirmPassword}
+            onChange={(event) => {
+              setConfirmPassword(event.target.value);
+              setFormError("");
+              if (fieldErrors.confirmPassword) {
+                setFieldErrors((current) => ({ ...current, confirmPassword: undefined }));
+              }
+            }}
+            error={fieldErrors.confirmPassword}
+          />
+
+          {formError ? (
+            <p role="alert" className="px-4 text-sm font-semibold text-candy-200">
+              {formError}
+            </p>
+          ) : null}
+
+          <Button type="submit" fullWidth loading={submitting} className="auth-submit">
+            {submitting ? "Signing Up" : "Sign Up"}
+          </Button>
+        </form>
+      </AuthCard>
     </PageShell>
   );
 }

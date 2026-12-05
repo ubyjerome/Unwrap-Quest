@@ -1,4 +1,4 @@
-import { AlertCircle, KeyRound, UserPlus } from "lucide-react";
+import { AlertCircle, KeyRound, UserPlus } from "../components/icons";
 import { useState, type FormEvent } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import type { Group } from "@xmas/shared";
@@ -50,13 +50,13 @@ export function JoinGroupPage() {
   }
 
   return (
-    <PageShell>
+    <PageShell snow={false}>
       <TopBar showBack title="Join group" />
 
       <div className="flex flex-1 flex-col justify-center py-4">
         <div className="card-surface animate-fadeUp rounded-4xl p-6">
           <div className="mb-6 flex items-center gap-3">
-            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-candy/15 text-candy-400">
+            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gold/15 text-gold">
               <UserPlus className="h-6 w-6" aria-hidden="true" />
             </span>
             <div>
@@ -72,7 +72,7 @@ export function JoinGroupPage() {
               className="mb-4 flex items-start gap-2 rounded-2xl border border-candy/40 bg-candy/10 px-3 py-2.5 text-sm font-semibold text-cream"
               role="alert"
             >
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-candy-400" aria-hidden="true" />
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-candy-200" aria-hidden="true" />
               <span>{error}</span>
             </div>
           ) : null}
@@ -116,7 +116,7 @@ export function JoinGroupPage() {
             </p>
 
             <Button type="submit" fullWidth loading={joining} className="mt-6">
-              Join Group
+              Join group
             </Button>
           </form>
         </div>

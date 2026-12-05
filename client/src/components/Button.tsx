@@ -1,4 +1,4 @@
-import { LoaderCircle } from "lucide-react";
+import { LoaderCircle } from "./icons";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { Link, type LinkProps } from "react-router-dom";
 import { useHaptics } from "../lib/haptics";
@@ -9,12 +9,12 @@ const variantStyles: Record<ButtonVariant, string> = {
   gold: "bg-gold text-forest-950 shadow-gold hover:bg-gold-400",
   ghost: "border border-white/20 bg-white/5 text-cream hover:bg-white/10",
   dark: "border border-white/10 bg-forest-950/70 text-cream hover:bg-forest-950/90",
-  candy: "bg-candy text-cream shadow-candy hover:bg-candy-400",
+  candy: "bg-candy-600 text-cream shadow-candy hover:bg-candy-700",
   softGold: "border border-gold/40 bg-gold/10 text-gold hover:bg-gold/15",
 };
 
 const baseStyles =
-  "press inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-5 text-base font-extrabold disabled:cursor-not-allowed disabled:opacity-55 disabled:active:scale-100";
+  "press inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-5 text-center text-base font-bold disabled:cursor-not-allowed disabled:opacity-55 disabled:active:scale-100";
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
@@ -41,6 +41,7 @@ export function Button({
     <button
       {...rest}
       disabled={isDisabled}
+      aria-busy={loading || undefined}
       className={`${baseStyles} ${variantStyles[variant]} ${fullWidth ? "w-full" : ""} ${className}`}
       onPointerDown={(event) => {
         if (!isDisabled) {
@@ -54,7 +55,7 @@ export function Button({
       ) : (
         icon
       )}
-      <span className="truncate">{children}</span>
+      <span className="min-w-0 text-balance">{children}</span>
     </button>
   );
 }
@@ -87,7 +88,7 @@ export function ButtonLink({
       className={`${baseStyles} ${variantStyles[variant]} ${fullWidth ? "w-full" : ""} ${className ?? ""}`}
     >
       {icon}
-      <span className="truncate">{children}</span>
+      <span className="min-w-0 text-balance">{children}</span>
     </Link>
   );
 }

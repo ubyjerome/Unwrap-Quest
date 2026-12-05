@@ -1,4 +1,4 @@
-# Christmas Countdown Challenge
+# Unwrap Quest
 
 A mobile-first daily kindness challenge. Each December day unlocks one small act, friends join a group with a short code, and everyone climbs the same leaderboard.
 
@@ -13,7 +13,7 @@ A mobile-first daily kindness challenge. Each December day unlocks one small act
 
 ## Stack
 
-- **Client:** React 18, TypeScript, Vite, Tailwind CSS, React Router, Lucide icons.
+- **Client:** React 18, TypeScript, Vite, Tailwind CSS, React Router, With Icons Christmas.
 - **Server:** Node.js, Express, TypeScript, `express-session`, MongoDB.
 - **Shared:** one package for activity data, types, points, unlock rules, and join-code generation.
 - **Workspaces:** npm workspaces (`shared`, `server`, `client`).

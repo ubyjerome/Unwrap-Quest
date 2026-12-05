@@ -5,8 +5,9 @@ import {
   ChevronRight,
   Star,
   X,
-} from "lucide-react";
+} from "./icons";
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import type { Activity, Completion } from "@xmas/shared";
 import { IconButton } from "./Button";
 import { DayIcon } from "./DayIcon";
@@ -36,6 +37,8 @@ export function DayDetailSheet({
   const { fire } = useHaptics();
   const [note, setNote] = useState(completed?.note ?? "");
   const gesture = useRef<{ x: number; y: number } | null>(null);
+  const panelRef = useRef<HTMLDivElement | null>(null);
+  const previouslyFocused = useRef<HTMLElement | null>(null);
 
   const previousDay = day > 1 ? day - 1 : null;
   const nextDay = day < unlockedThrough ? day + 1 : null;
@@ -45,16 +48,60 @@ export function DayDetailSheet({
     const original = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
+    const root = document.getElementById("root");
+    const activeElement = document.activeElement as HTMLElement | null;
+    if (!previouslyFocused.current && activeElement) {
+      previouslyFocused.current = activeElement;
+    }
+    root?.setAttribute("inert", "");
+    panelRef.current?.focus();
+
+    const focusableSelector =
+      'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         onClose();
+        return;
+      }
+
+      if (event.key !== "Tab" || !panelRef.current) {
+        return;
+      }
+
+      const focusable = Array.from(
+        panelRef.current.querySelectorAll<HTMLElement>(focusableSelector),
+      ).filter((element) => element.offsetParent !== null);
+
+      if (focusable.length === 0) {
+        event.preventDefault();
+        panelRef.current.focus();
+        return;
+      }
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const current = document.activeElement;
+
+      if (event.shiftKey && (current === first || current === panelRef.current)) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && current === last) {
+        event.preventDefault();
+        first.focus();
       }
     };
 
     window.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = original;
+      root?.removeAttribute("inert");
       window.removeEventListener("keydown", onKeyDown);
+
+      const target = previouslyFocused.current;
+      if (target && document.contains(target)) {
+        target.focus();
+      }
     };
   }, [onClose]);
 
@@ -66,16 +113,18 @@ export function DayDetailSheet({
     onNavigate(target);
   }
 
-  return (
+  return createPortal(
     <div
       className="fixed inset-0 z-50 flex items-end justify-center bg-forest-950/75 p-0 backdrop-blur-sm sm:items-center sm:p-5"
       role="dialog"
       aria-modal="true"
-      aria-label={`Day ${day}: ${activity.title}`}
+      aria-labelledby="day-detail-title"
       onClick={onClose}
     >
       <div
-        className="animate-sheetUp card-surface relative max-h-[92dvh] w-full max-w-md overflow-y-auto rounded-t-4xl border-b-0 p-5 pb-safe sm:rounded-4xl sm:border-b"
+        ref={panelRef}
+        tabIndex={-1}
+        className="animate-sheetUp card-surface relative max-h-[92dvh] w-full max-w-md overflow-y-auto rounded-t-4xl border-b-0 p-5 pb-safe outline-none sm:rounded-4xl sm:border-b"
         style={{ touchAction: "pan-y" }}
         onClick={(event) => event.stopPropagation()}
         onPointerDown={(event) => {
@@ -132,8 +181,9 @@ export function DayDetailSheet({
             )}
           </span>
           <div className="min-w-0">
-            <p className="text-xs font-bold text-cream-400">Day {day} of 25</p>
-            <h2 className="text-2xl font-black text-cream">{activity.title}</h2>
+            <h2 id="day-detail-title" className="text-2xl font-black text-cream">
+              {activity.title}
+            </h2>
           </div>
         </div>
 
@@ -148,7 +198,7 @@ export function DayDetailSheet({
           >
             <ChevronLeft className="h-5 w-5" aria-hidden="true" />
           </IconButton>
-          <p className="text-center text-[11px] font-bold text-cream-400">
+          <p className="text-center text-xs font-bold text-cream-400">
             Swipe left or right to move between open days
           </p>
           <IconButton
@@ -206,7 +256,7 @@ export function DayDetailSheet({
               maxLength={280}
               autoComplete="off"
             />
-            <p className="mt-1 text-right text-[11px] font-semibold text-cream-400">
+            <p className="mt-1 text-right text-xs font-semibold text-cream-400">
               {note.length}/280
             </p>
 
@@ -216,6 +266,7 @@ export function DayDetailSheet({
           </div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

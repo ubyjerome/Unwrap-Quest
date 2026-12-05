@@ -1,4 +1,4 @@
-import { Check, Lock } from "lucide-react";
+import { Check, Lock } from "./icons";
 import { activities, TOTAL_DAYS } from "@xmas/shared";
 import { DayIcon } from "./DayIcon";
 
@@ -82,7 +82,7 @@ export function DayMap({
           const stateClasses = completed
             ? "border-gold bg-gold text-forest-950 shadow-gold"
             : isToday
-              ? "border-gold bg-candy text-cream animate-pulseRing shadow-candy"
+              ? "border-gold bg-forest-800/85 text-gold animate-pulseRing shadow-gold"
               : locked
                 ? "border-white/10 bg-forest-950/80 text-cream-400 opacity-55"
                 : "border-white/15 bg-forest-800/85 text-cream-300 opacity-70";
@@ -120,12 +120,12 @@ export function DayMap({
                   <DayIcon icon={activity.icon} className="h-7 w-7" />
                 )}
 
-                <span className="absolute -right-1.5 -top-1.5 flex h-6 min-w-6 items-center justify-center rounded-full border border-white/20 bg-forest-950 px-1 text-[11px] font-black text-cream">
+                <span className="absolute -right-1.5 -top-1.5 flex h-6 min-w-6 items-center justify-center rounded-full border border-white/20 bg-forest-950 px-1 text-xs font-bold text-cream">
                   {day}
                 </span>
 
                 {isToday ? (
-                  <span className="pointer-events-none absolute -bottom-7 left-1/2 -translate-x-1/2 rounded-full bg-gold px-2.5 py-0.5 text-[10px] font-black text-forest-950">
+                  <span className="pointer-events-none absolute -bottom-7 left-1/2 -translate-x-1/2 rounded-full bg-gold px-2.5 py-0.5 text-xs font-bold text-forest-950">
                     Open
                   </span>
                 ) : null}
@@ -135,13 +135,13 @@ export function DayMap({
         })}
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[11px] font-bold text-cream-400">
+      <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs font-bold text-cream-400">
         <span className="inline-flex items-center gap-1.5">
           <span className="h-3 w-3 rounded-full bg-gold" aria-hidden="true" />
           Completed
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-3 w-3 rounded-full bg-candy" aria-hidden="true" />
+          <span className="h-3 w-3 rounded-full border-2 border-gold bg-forest-800" aria-hidden="true" />
           Open today
         </span>
         <span className="inline-flex items-center gap-1.5">

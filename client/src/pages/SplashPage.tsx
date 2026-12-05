@@ -1,6 +1,7 @@
-import { Gift, Sparkles, Star, Trophy, Users } from "lucide-react";
+import { Gift } from "../components/icons";
 import { PageShell } from "../components/PageShell";
 import { ButtonLink } from "../components/Button";
+import { LoadingStatus } from "../components/LoadingStatus";
 import { useAuth } from "../context/AuthContext";
 
 export function SplashPage() {
@@ -9,23 +10,17 @@ export function SplashPage() {
   return (
     <PageShell className="justify-between">
       <div className="flex flex-1 flex-col justify-center py-10">
-        <div className="mb-8 flex justify-center">
-          <div className="animate-floaty relative flex h-24 w-24 items-center justify-center rounded-[2rem] border border-gold/40 bg-gold/10 shadow-gold">
-            <Gift className="h-12 w-12 text-gold" strokeWidth={1.8} aria-hidden="true" />
-            <span className="absolute -right-2 -top-2 flex h-9 w-9 items-center justify-center rounded-full bg-candy text-cream shadow-candy">
-              <Sparkles className="h-4 w-4" aria-hidden="true" />
-            </span>
-          </div>
+        <div className="mb-3 flex justify-center">
+          <Gift
+            className="h-20 w-20 rotate-6 text-gold"
+            strokeWidth={1.8}
+            aria-hidden="true"
+          />
         </div>
 
         <div className="text-center">
-          <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-bold text-cream-300">
-            <Star className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
-            25 days of small kindness
-          </p>
-          <h1 className="text-[2.6rem] font-black text-cream">
-            Christmas
-            <span className="block text-gold">Countdown Challenge</span>
+          <h1 className="whitespace-nowrap text-[2.25rem] font-black text-cream sm:text-[2.6rem]">
+            Unwrap <span className="text-gold">Quest</span>
           </h1>
           <p className="mx-auto mt-4 max-w-xs text-base font-semibold text-cream-300">
             One festive act a day, shared with your favorite people. Complete kindness,
@@ -33,32 +28,40 @@ export function SplashPage() {
           </p>
         </div>
 
-        <div className="mt-8 grid grid-cols-3 gap-2">
-          <div className="card-surface flex flex-col items-center gap-1 rounded-3xl px-2 py-3 text-center">
-            <Gift className="h-5 w-5 text-gold" aria-hidden="true" />
-            <span className="text-xs font-bold text-cream-300">Daily acts</span>
+        <div className="mt-8 grid grid-cols-3 gap-3">
+          <div className="card-surface flex min-h-44 -rotate-3 flex-col justify-center rounded-3xl p-3 text-center">
+            <p className="text-sm font-extrabold text-cream">Daily acts</p>
+            <p className="mt-2 text-xs font-semibold text-cream-400">
+              A small kindness unlocked each day.
+            </p>
           </div>
-          <div className="card-surface flex flex-col items-center gap-1 rounded-3xl px-2 py-3 text-center">
-            <Users className="h-5 w-5 text-gold" aria-hidden="true" />
-            <span className="text-xs font-bold text-cream-300">Group play</span>
+          <div className="card-surface flex min-h-44 flex-col justify-center rounded-3xl p-3 text-center">
+            <p className="text-sm font-extrabold text-cream">Group play</p>
+            <p className="mt-2 text-xs font-semibold text-cream-400">
+              Take on the trail with your people.
+            </p>
           </div>
-          <div className="card-surface flex flex-col items-center gap-1 rounded-3xl px-2 py-3 text-center">
-            <Trophy className="h-5 w-5 text-gold" aria-hidden="true" />
-            <span className="text-xs font-bold text-cream-300">Leaderboard</span>
+          <div className="card-surface flex min-h-44 rotate-3 flex-col justify-center rounded-3xl p-3 text-center">
+            <p className="text-sm font-extrabold text-cream">Leaderboard</p>
+            <p className="mt-2 text-xs font-semibold text-cream-400">
+              Collect points and climb together.
+            </p>
           </div>
         </div>
       </div>
 
       <div className="space-y-2 pb-2">
         {loading ? (
-          <div className="skeleton h-12 w-full rounded-full" />
+          <div aria-busy="true">
+            <LoadingStatus message="Checking your session." />
+            <div className="skeleton h-12 w-full rounded-full" />
+          </div>
         ) : (
           <ButtonLink
             to={user ? "/" : "/login"}
             fullWidth
-            icon={<Sparkles className="h-5 w-5" aria-hidden="true" />}
           >
-            Let the Magic Begin
+            {user ? "Open your dashboard" : "Start the challenge"}
           </ButtonLink>
         )}
 

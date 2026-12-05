@@ -1,4 +1,4 @@
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft } from "./icons";
 import type { ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import { IconButton } from "./Button";

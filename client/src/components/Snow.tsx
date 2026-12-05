@@ -1,4 +1,4 @@
-import { Snowflake } from "lucide-react";
+import { Snowflake } from "./icons";
 
 const flakes = Array.from({ length: 20 }, (_, index) => {
   const left = (index * 37 + 11) % 100;

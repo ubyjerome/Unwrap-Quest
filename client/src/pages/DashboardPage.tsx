@@ -9,12 +9,13 @@ import {
   Star,
   Sparkles,
   AlertCircle,
-} from "lucide-react";
+} from "../components/icons";
 import { useCallback, useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import type { GroupSummary } from "@xmas/shared";
 import { PageShell } from "../components/PageShell";
 import { Button, ButtonLink, IconButton } from "../components/Button";
+import { LoadingStatus } from "../components/LoadingStatus";
 import { TopBar } from "../components/TopBar";
 import { useAuth } from "../context/AuthContext";
 import { api, ApiRequestError } from "../lib/api";
@@ -77,8 +78,7 @@ export function DashboardPage() {
               <Gift className="h-5 w-5" aria-hidden="true" />
             </span>
             <div>
-              <p className="text-xs font-bold text-cream-400">Christmas Countdown</p>
-              <p className="text-sm font-extrabold text-cream">Challenge</p>
+              <p className="text-sm font-extrabold text-cream">Unwrap Quest</p>
             </div>
           </div>
         }
@@ -97,8 +97,7 @@ export function DashboardPage() {
       />
 
       <section className="mb-6">
-        <p className="text-sm font-bold text-gold-300">Hello again</p>
-        <h1 className="mt-1 text-3xl font-black text-cream">
+        <h1 className="text-3xl font-black text-cream">
           Merry Christmas, {user?.username}.
         </h1>
         <p className="mt-2 text-sm font-semibold text-cream-400">
@@ -112,14 +111,14 @@ export function DashboardPage() {
         <div className="card-surface rounded-3xl p-4">
           <div className="flex items-center gap-2 text-gold">
             <Star className="h-4 w-4" aria-hidden="true" />
-            <span className="text-xs font-bold text-cream-300">Your points</span>
+            <span className="text-xs font-bold text-cream-300">Points across groups</span>
           </div>
           <p className="mt-1 text-3xl font-black text-cream">{totalPoints}</p>
         </div>
         <div className="card-surface rounded-3xl p-4">
           <div className="flex items-center gap-2 text-gold">
             <Sparkles className="h-4 w-4" aria-hidden="true" />
-            <span className="text-xs font-bold text-cream-300">Kind acts done</span>
+            <span className="text-xs font-bold text-cream-300">Completions across groups</span>
           </div>
           <p className="mt-1 text-3xl font-black text-cream">{totalDays}</p>
         </div>
@@ -162,7 +161,7 @@ export function DashboardPage() {
         {error ? (
           <div className="card-surface rounded-3xl border-candy/40 p-4" role="alert">
             <div className="flex items-start gap-2">
-              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-candy-400" aria-hidden="true" />
+              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-candy-200" aria-hidden="true" />
               <div>
                 <p className="text-sm font-bold text-cream">{error}</p>
                 <Button variant="ghost" className="mt-3" onClick={() => void refresh()}>
@@ -174,7 +173,8 @@ export function DashboardPage() {
         ) : null}
 
         {!groups && !error ? (
-          <div className="space-y-3">
+          <div className="space-y-3" aria-busy="true">
+            <LoadingStatus message="Loading your groups." />
             <div className="skeleton h-32 rounded-4xl" />
             <div className="skeleton h-32 rounded-4xl" />
           </div>
@@ -240,7 +240,7 @@ export function DashboardPage() {
                     Open group
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </span>
-                  <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-bold text-cream-300">
+                  <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-xs font-bold text-cream-300">
                     Code {group.joinCode}
                   </span>
                 </div>

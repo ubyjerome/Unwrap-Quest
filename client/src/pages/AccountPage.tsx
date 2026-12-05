@@ -1,4 +1,4 @@
-import { CalendarHeart, LogOut, ShieldCheck, UserRound } from "lucide-react";
+import { CalendarHeart, LogOut, ShieldCheck, UserRound } from "../components/icons";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { PageShell } from "../components/PageShell";
@@ -18,6 +18,7 @@ export function AccountPage() {
   const navigate = useNavigate();
 
   const [loggingOut, setLoggingOut] = useState(false);
+  const [confirmingLogout, setConfirmingLogout] = useState(false);
 
   async function handleLogout() {
     setLoggingOut(true);
@@ -36,11 +37,12 @@ export function AccountPage() {
       );
     } finally {
       setLoggingOut(false);
+      setConfirmingLogout(false);
     }
   }
 
   return (
-    <PageShell>
+    <PageShell snow={false}>
       <TopBar showBack title="Account" />
 
       <div className="flex flex-1 flex-col justify-center py-4">
@@ -51,7 +53,7 @@ export function AccountPage() {
 
           <h1 className="text-2xl font-black text-cream">{user?.username}</h1>
           <p className="mt-1 text-sm font-semibold text-cream-400">
-            Playing the Christmas Countdown Challenge.
+            Playing Unwrap Quest.
           </p>
 
           <div className="mt-6 space-y-2 text-left">
@@ -60,7 +62,7 @@ export function AccountPage() {
                 <UserRound className="h-5 w-5" aria-hidden="true" />
               </span>
               <div>
-                <p className="text-[11px] font-bold text-cream-400">Username</p>
+                <p className="text-xs font-bold text-cream-400">Username</p>
                 <p className="text-sm font-extrabold text-cream">{user?.username}</p>
               </div>
             </div>
@@ -70,7 +72,7 @@ export function AccountPage() {
                 <CalendarHeart className="h-5 w-5" aria-hidden="true" />
               </span>
               <div>
-                <p className="text-[11px] font-bold text-cream-400">Member since</p>
+                <p className="text-xs font-bold text-cream-400">Member since</p>
                 <p className="text-sm font-extrabold text-cream">
                   {user ? formatMemberSince(user.createdAt) : ""}
                 </p>
@@ -82,28 +84,53 @@ export function AccountPage() {
                 <ShieldCheck className="h-5 w-5" aria-hidden="true" />
               </span>
               <div>
-                <p className="text-[11px] font-bold text-cream-400">Session</p>
+                <p className="text-xs font-bold text-cream-400">Session</p>
                 <p className="text-sm font-extrabold text-cream">
-                  Protected with an httpOnly cookie
+                  You stay signed in securely on this device
                 </p>
               </div>
             </div>
           </div>
 
-          <ButtonLink to="/" variant="ghost" fullWidth className="mt-6">
+          <ButtonLink to="/" fullWidth className="mt-6">
             Back to dashboard
           </ButtonLink>
 
-          <Button
-            variant="candy"
-            fullWidth
-            className="mt-3"
-            loading={loggingOut}
-            onClick={() => void handleLogout()}
-            icon={<LogOut className="h-5 w-5" aria-hidden="true" />}
-          >
-            Log out
-          </Button>
+          {confirmingLogout ? (
+            <div
+              role="group"
+              aria-label="Confirm log out"
+              className="mt-3 rounded-2xl border border-candy/40 bg-candy/10 p-3 text-left"
+            >
+              <p className="text-sm font-semibold text-cream-300">Log out of this device?</p>
+              <div className="mt-2 grid grid-cols-2 gap-2">
+                <Button
+                  variant="candy"
+                  loading={loggingOut}
+                  onClick={() => void handleLogout()}
+                >
+                  Log out
+                </Button>
+                <Button
+                  variant="ghost"
+                  disabled={loggingOut}
+                  onClick={() => setConfirmingLogout(false)}
+                >
+                  Cancel
+                </Button>
+              </div>
+            </div>
+          ) : (
+            <Button
+              variant="ghost"
+              fullWidth
+              className="mt-3"
+              onClick={() => setConfirmingLogout(true)}
+              icon={<LogOut className="h-5 w-5" aria-hidden="true" />}
+            >
+              Log out
+            </Button>
+          )}
         </div>
       </div>
     </PageShell>

@@ -1,4 +1,4 @@
-import { CandyCane, CircleDot, Gift, Star } from "lucide-react";
+import { CandyCane, CircleDot, Gift, Star } from "./icons";
 import type { ActivityIcon } from "@xmas/shared";
 
 interface DayIconProps {

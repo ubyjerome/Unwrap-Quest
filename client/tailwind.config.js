@@ -26,9 +26,11 @@ export default {
         },
         candy: {
           DEFAULT: "#d64545",
+          200: "#ffc4c4",
           400: "#e56060",
           500: "#d64545",
           600: "#b83535",
+          700: "#8f2626",
         },
       },
       fontFamily: {

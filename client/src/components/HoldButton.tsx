@@ -1,4 +1,4 @@
-import { LoaderCircle } from "lucide-react";
+import { LoaderCircle } from "./icons";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useHaptics } from "../lib/haptics";
 
@@ -14,6 +14,7 @@ export function HoldButton({ onComplete, disabled = false }: HoldButtonProps) {
   const [progress, setProgress] = useState(0);
   const [busy, setBusy] = useState(false);
   const [hint, setHint] = useState("");
+  const [confirming, setConfirming] = useState(false);
 
   const frame = useRef<number | null>(null);
   const pulse = useRef<number | null>(null);
@@ -21,11 +22,19 @@ export function HoldButton({ onComplete, disabled = false }: HoldButtonProps) {
   const startTime = useRef(0);
   const holding = useRef(false);
   const completing = useRef(false);
+  const working = useRef(false);
   const onCompleteRef = useRef(onComplete);
+  const confirmRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     onCompleteRef.current = onComplete;
   }, [onComplete]);
+
+  useEffect(() => {
+    if (confirming) {
+      confirmRef.current?.focus();
+    }
+  }, [confirming]);
 
   const stopTimers = useCallback(() => {
     if (frame.current !== null) {
@@ -47,8 +56,14 @@ export function HoldButton({ onComplete, disabled = false }: HoldButtonProps) {
   }, []);
 
   const finish = useCallback(async () => {
+    if (working.current) {
+      return;
+    }
+
+    working.current = true;
     stopTimers();
     holding.current = false;
+    completing.current = true;
     setBusy(true);
 
     try {
@@ -58,6 +73,7 @@ export function HoldButton({ onComplete, disabled = false }: HoldButtonProps) {
     } catch {
       setProgress(0);
     } finally {
+      working.current = false;
       completing.current = false;
       setBusy(false);
     }
@@ -127,7 +143,8 @@ export function HoldButton({ onComplete, disabled = false }: HoldButtonProps) {
         type="button"
         aria-label="Press and hold for one second to complete this day"
         aria-disabled={disabled || busy}
-        className="press-none relative flex min-h-14 w-full select-none items-center justify-center overflow-hidden rounded-full border border-gold/50 bg-gold/15 px-5 text-base font-extrabold text-gold disabled:opacity-60"
+        aria-busy={busy}
+        className="press-none relative flex min-h-14 w-full select-none items-center justify-center overflow-hidden rounded-full border border-gold/50 bg-gold/15 px-5 text-base font-bold text-gold disabled:opacity-60"
         style={{ touchAction: "none" }}
         onPointerDown={(event) => {
           if (event.pointerType === "mouse" && event.button !== 0) {
@@ -172,11 +189,53 @@ export function HoldButton({ onComplete, disabled = false }: HoldButtonProps) {
         {hint ? (
           <p className="text-sm font-bold text-gold-300">{hint}</p>
         ) : (
-          <p className="text-xs font-semibold text-cream-400">
+          <p className="text-sm font-semibold text-cream-400">
             Press and hold for one second. Each day is worth 10 points.
           </p>
         )}
       </div>
+
+      {!disabled ? (
+        confirming ? (
+          <div
+            role="group"
+            aria-label="Confirm completion"
+            className="mt-3 rounded-2xl border border-gold/30 bg-forest-950/45 p-3"
+          >
+            <p className="text-sm font-semibold text-cream-300">Complete this day now?</p>
+            <div className="mt-2 grid grid-cols-2 gap-2">
+              <button
+                ref={confirmRef}
+                type="button"
+                disabled={busy}
+                onClick={() => {
+                  setConfirming(false);
+                  void finish();
+                }}
+                className="press inline-flex min-h-11 items-center justify-center rounded-full bg-gold px-4 text-sm font-bold text-forest-950 disabled:opacity-55"
+              >
+                Complete day
+              </button>
+              <button
+                type="button"
+                onClick={() => setConfirming(false)}
+                className="press inline-flex min-h-11 items-center justify-center rounded-full border border-white/20 bg-white/5 px-4 text-sm font-bold text-cream"
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setConfirming(true)}
+            disabled={busy}
+            className="press mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-full px-4 text-sm font-bold text-cream-300 underline decoration-gold/50 underline-offset-4 disabled:opacity-55"
+          >
+            Prefer not to hold? Complete with a button
+          </button>
+        )
+      ) : null}
     </div>
   );
 }

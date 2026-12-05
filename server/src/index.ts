@@ -21,7 +21,7 @@ async function main(): Promise<void> {
     const source = config.useMemoryStore ? "in-memory store" : "MongoDB";
     const unlock = config.devUnlockAll ? "all days unlocked" : "calendar unlocks";
     console.log(
-      `Christmas Countdown API listening on http://localhost:${config.port} (${source}, ${unlock})`,
+      `Unwrap Quest API listening on http://localhost:${config.port} (${source}, ${unlock})`,
     );
   });
 

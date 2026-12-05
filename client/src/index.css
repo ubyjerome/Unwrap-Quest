@@ -91,7 +91,8 @@ body {
 }
 
 .field::placeholder {
-  color: rgba(255, 246, 224, 0.38);
+  color: rgba(255, 246, 224, 0.58);
+  opacity: 1;
 }
 
 .field:focus {
@@ -102,6 +103,62 @@ body {
 
 .field-error {
   border-color: rgba(214, 69, 69, 0.85);
+}
+
+.auth-input {
+  width: 100%;
+  min-height: 3rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(245, 197, 66, 0.32);
+  background-color: rgba(8, 28, 18, 0.55);
+  padding: 0.75rem 1.25rem;
+  color: #fff6e0;
+  font-size: 1rem;
+  outline: none;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease;
+}
+
+.auth-input::placeholder {
+  color: rgba(255, 246, 224, 0.58);
+  opacity: 1;
+}
+
+.auth-input:focus {
+  border-color: rgba(245, 197, 66, 0.85);
+  box-shadow: 0 0 0 3px rgba(245, 197, 66, 0.15);
+  background-color: rgba(8, 28, 18, 0.72);
+}
+
+.auth-input-icon {
+  padding-left: 2.75rem;
+}
+
+.auth-input-toggle {
+  padding-right: 3rem;
+}
+
+.auth-input-error {
+  border-color: rgba(214, 69, 69, 0.85);
+}
+
+.auth-input-error:focus {
+  border-color: rgba(214, 69, 69, 0.85);
+  box-shadow: 0 0 0 3px rgba(214, 69, 69, 0.15);
+}
+
+.auth-input:-webkit-autofill,
+.auth-input:-webkit-autofill:hover,
+.auth-input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #fff6e0;
+  -webkit-box-shadow: 0 0 0 1000px #153a26 inset;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+.press.auth-submit:active {
+  transform: scale(0.97);
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -153,7 +210,8 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .press,
-  .press:active {
+  .press:active,
+  .press.auth-submit:active {
     transform: none;
     transition: none;
   }
