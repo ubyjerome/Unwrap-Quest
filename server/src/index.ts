@@ -1,25 +1,7 @@
-import type { AppConfig } from "./config.js";
 import { loadConfig } from "./config.js";
 import { createApp } from "./app.js";
-import { createMemoryRepositories } from "./repositories/memory/index.js";
-import { createMongoRepositories } from "./repositories/mongo/index.js";
+import { connectRepositories } from "./repositories/connect.js";
 import { RepositorySessionStore } from "./repositories/mongo/sessionStore.js";
-import type { RepositoryBundle } from "./repositories/types.js";
-
-async function connectRepositories(config: AppConfig): Promise<RepositoryBundle> {
-  if (config.useMemoryStore) {
-    console.warn("USE_MEMORY_STORE is enabled. Data will be lost when the server stops.");
-    return createMemoryRepositories();
-  }
-
-  if (!config.mongoUri) {
-    throw new Error(
-      "No MongoDB connection details found. Set MONGODB_URI or MONGODB_URL, or set USE_MEMORY_STORE=true.",
-    );
-  }
-
-  return createMongoRepositories(config.mongoUri);
-}
 
 async function main(): Promise<void> {
   const config = loadConfig();

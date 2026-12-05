@@ -1,9 +1,8 @@
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 import dotenv from "dotenv";
+import { moduleDirectory } from "./lib/moduleDir.js";
 
-const here = path.dirname(fileURLToPath(import.meta.url));
-const rootDir = path.resolve(here, "../..");
+const rootDir = path.resolve(moduleDirectory(), "../..");
 
 dotenv.config({ path: path.join(rootDir, ".env") });
 dotenv.config({ path: path.join(rootDir, "server", ".env") });

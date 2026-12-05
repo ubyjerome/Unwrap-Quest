@@ -1,6 +1,5 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 import express, { type Express, type NextFunction, type Request, type Response } from "express";
 import session from "express-session";
 import type { AppConfig } from "./config.js";
@@ -10,6 +9,7 @@ import { CompletionService } from "./services/completionService.js";
 import { GroupService } from "./services/groupService.js";
 import type { Repositories } from "./repositories/types.js";
 import { createApiRouter } from "./routes/index.js";
+import { moduleDirectory } from "./lib/moduleDir.js";
 import {
   SESSION_COOKIE_NAME,
   errorHandler,
@@ -23,8 +23,7 @@ export interface CreateAppOptions {
   now?: () => Date;
 }
 
-const here = path.dirname(fileURLToPath(import.meta.url));
-const clientDist = path.resolve(here, "../../client/dist");
+const clientDist = path.resolve(moduleDirectory(), "../../client/dist");
 
 function createCorsMiddleware(config: AppConfig) {
   return (request: Request, response: Response, next: NextFunction) => {

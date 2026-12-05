@@ -180,15 +180,19 @@ Deploy the repository to a Node host that supports long-running Express processe
 
 ### Option B: Netlify
 
-The route handlers are stateless apart from the session store, so the API can run as a Netlify Function:
+The repository includes a Netlify deployment setup:
 
-1. Publish `client/dist` as the site.
-2. Wrap the Express app in a serverless adapter (for example `serverless-http`) and expose it at `/api/*`.
-3. Set `CLIENT_ORIGIN` to the site origin if the function and static site are on different hosts, or keep the `/api/*` redirect on the same origin.
-4. Set `NODE_ENV=production`, `SESSION_SECRET`, and Mongo variables in Netlify.
-5. Ensure the proxy forwards the original protocol so secure cookies are issued correctly. The app sets `trust proxy` in production.
+- `netlify.toml` runs `npm run build`, publishes `client/dist`, and bundles `netlify/functions`.
+- `netlify/functions/api.ts` wraps the Express app with `serverless-http` and serves it at `/api/*` through a status 200 redirect to the function.
+- `server/src/index.ts` still starts the local HTTP server. The function does not call `listen`, and it reuses the shared Express app factory and Mongo connection setup.
 
-A Netlify function wrapper and `netlify.toml` are not included in this repository. The current deployment target is a single Node service. Adding the wrapper is the main remaining step for a pure Netlify deploy.
+Set these environment variables in Netlify:
+
+- `NODE_ENV=production`
+- `SESSION_SECRET`
+- `MONGODB_URI`, or `MONGODB_URL` with `MONGODB_USER` and `MONGODB_PASS`
+
+The `/api/*` redirect keeps the API and static site on the same origin, so cookies work without `CLIENT_ORIGIN`. The app sets `trust proxy` in production, so Netlify's forwarded protocol is used for secure cookies.
 
 ## Known limitations
 
